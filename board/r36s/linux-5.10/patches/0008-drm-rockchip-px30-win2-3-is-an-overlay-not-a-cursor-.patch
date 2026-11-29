@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: LightMoss <lightmoss@localhost>
+Date: Sun, 29 Nov 2026 12:30:00 +0000
+Subject: [PATCH 8/9] drm/rockchip: px30: win2/3 is an overlay, not a cursor
+ plane
+
+With a cursor plane on the VOP, SDL2's KMSDRM shows its mouse cursor on
+it over every SDL window. The R36S has no pointer, so the plane is
+offered as a plain overlay and SDL draws no cursor.
+
+From spruceUI/dArkMoss 9e0d036 ("Give rk3326 5.10 no cursor plane, so
+SDL draws no cursor").
+---
+ drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+index 1a82e1b36..a246bb69f 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
++++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+@@ -1649,7 +1649,7 @@ static const struct vop_win_data px30_vop_big_win_data[] = {
+ 	  .type = DRM_PLANE_TYPE_PRIMARY,
+ 	  .feature = WIN_FEATURE_AFBDC },
+ 	{ .base = 0xe0, .phy = &px30_win23_data,
+-	  .type = DRM_PLANE_TYPE_CURSOR,
++	  .type = DRM_PLANE_TYPE_OVERLAY,
+ 	  .area = rk3368_area_data,
+ 	  .area_size = ARRAY_SIZE(rk3368_area_data), },
+ };
+-- 
+2.43.0
+
