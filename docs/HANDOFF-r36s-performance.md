@@ -89,7 +89,7 @@ LightMoss is a buildroot 2025.11.3 system that **impersonates a dArkMoss base**,
   | Clock | Steps | Normal use | Notes |
   |---|---|---|---|
   | GPU | 200 / 300 / 400 / 480 / **520** MHz | spruce sets max 520 MHz, governor `performance` in Performance/Overclock | devfreq `/sys/devices/platform/ff400000.gpu/devfreq/ff400000.gpu` |
-  | Memory (DMC) | 194 / 328 / 450 / 666 MHz; **786 MHz disabled** | **666 MHz** via `system-status-freq` (4.4: 528 MHz) | spruce's G350 profile doesn't manage DMC (`DRAM_DEVFREQ_DIR` unset) |
+  | Memory (DMC) | **666 MHz only** since v0.3.11 (patch 0009 deletes 194/328/450, as dArkMoss 8f7571a); **786 MHz disabled** | **666 MHz** (4.4: 328–666 MHz, 528 MHz normal) | spruce's G350 profile doesn't manage DMC (`DRAM_DEVFREQ_DIR` unset) |
   | Thermal | trips at 70 °C and 85 °C (passive), 115 °C (critical) | | |
 
 ### 3.4 Choosing 5.10, and its fallback (keep this working)
@@ -274,6 +274,12 @@ LightMoss is a buildroot 2025.11.3 system that **impersonates a dArkMoss base**,
 - **Known:**
   - Stable on the owner's unit at Rockchip's clocks. Spruce, Vulkan PPSSPP and controls work.
   - Freezes were only ever the CPU unlock.
+  - Until v0.3.11 every **warm restart into 5.10** could hang on a black screen: the trust image has no SCMI, and
+    5.10's SCMI probe spun forever on the channel the previous kernel left busy. Patch 0006 disables SCMI (dArkMoss
+    6e24010). If the owner still sees a black screen after a restart, this is the first thing to recheck.
+  - v0.3.11 also took dArkMoss's other 5.10 fixes: no async page flips (0007, as 4.4's 0003), no cursor plane (0008).
+    dArkMoss now runs all its rk3326 units on this same kernel commit (453c71de), so its `scripts/kernel-rockchip-5.10`
+    and `patches/*/kernel-5.10` are the first place to look for 5.10 fixes.
   - Another clone had a loud speaker pop on its first 5.10 start (arkos4clone report).
 - **Verify on the device** (via the §5.A report app where possible):
   - both panels;
