@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: LightMoss <lightmoss@localhost>
+Date: Sun, 29 Nov 2026 12:30:00 +0000
+Subject: [PATCH 9/9] arm64: dts: rockchip: r36sclone: keep DDR at 666 MHz
+
+The DMC scales DDR between its OPPs on load (auto-freq-en, from
+auto-min-freq 328 MHz up to the 666 MHz of the normal system status).
+Without the 194, 328 and 450 MHz OPPs DDR stays at 666 MHz: no switches
+while a game loads the GPU, and DDR is at full speed when the system
+restarts. Both R36S dtbs get it (the Panel 9 one includes this one).
+
+From spruceUI/dArkMoss 8f7571a ("Keep rk3326 DDR at 666 MHz and up, as
+the 4.4 dts did"), which deletes the same OPPs for its rk3326 units on
+this kernel.
+---
+ .../boot/dts/rockchip/rk3326-r36sclone-linux.dts      | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3326-r36sclone-linux.dts b/arch/arm64/boot/dts/rockchip/rk3326-r36sclone-linux.dts
+index d44111ac1..869d87899 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3326-r36sclone-linux.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3326-r36sclone-linux.dts
+@@ -456,6 +456,17 @@ &dmc {
+ 	status = "okay";
+ };
+ 
++/*
++ * DDR stays at 666 MHz: without the three low OPPs the DMC's auto scaling
++ * (328-666 MHz here) never takes DDR down, reboots included. As dArkMoss
++ * runs every rk3326 unit on this kernel.
++ */
++&dmc_opp_table {
++	/delete-node/ opp-194000000;
++	/delete-node/ opp-328000000;
++	/delete-node/ opp-450000000;
++};
++
+ /*
+  * LightMoss: the internal eMMC (4 GB on the units that ship with EmuELEC on
+  * it). Enabled so the base OS can be installed to it from a TF1 boot. Plain
+-- 
+2.43.0
+
