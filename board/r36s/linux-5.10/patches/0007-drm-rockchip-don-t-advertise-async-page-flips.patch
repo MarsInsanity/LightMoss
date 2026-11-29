@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: LightMoss <lightmoss@localhost>
+Date: Sun, 29 Nov 2026 12:30:00 +0000
+Subject: [PATCH 7/9] drm/rockchip: don't advertise async page flips
+
+The CRTC page_flip is drm_atomic_helper_page_flip, which rejects
+DRM_MODE_PAGE_FLIP_ASYNC, so a client that trusts the cap never flips:
+SDL2's KMSDRM asks for an async flip at swap interval 0.
+
+LightMoss's 4.4 kernel carries the same change (board/r36s/linux/
+patches/0003-drm-rockchip-no-async-page-flip.patch); this is the 5.10
+one from spruceUI/dArkMoss 14cb171
+(scripts/kernel-rockchip-5.10/no-async-page-flip.patch).
+---
+ drivers/gpu/drm/rockchip/rockchip_drm_fb.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_fb.c b/drivers/gpu/drm/rockchip/rockchip_drm_fb.c
+index 017eb1a7e..4f4b35c8b 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_fb.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_fb.c
+@@ -402,7 +402,11 @@ void rockchip_drm_mode_config_init(struct drm_device *dev)
+ 	 */
+ 	dev->mode_config.max_width = 16384;
+ 	dev->mode_config.max_height = 16384;
+-	dev->mode_config.async_page_flip = true;
++	/*
++	 * Not advertised: the CRTC page_flip is drm_atomic_helper_page_flip, which
++	 * rejects DRM_MODE_PAGE_FLIP_ASYNC, so clients that trust the cap never flip.
++	 */
++	dev->mode_config.async_page_flip = false;
+ 
+ 	dev->mode_config.funcs = &rockchip_drm_mode_config_funcs;
+ 	dev->mode_config.helper_private = &rockchip_mode_config_helpers;
+-- 
+2.43.0
+
