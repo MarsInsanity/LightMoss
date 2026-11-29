@@ -2,23 +2,23 @@
   "about": "What LightMoss's daily maintenance run has reviewed: newer commits and releases are reviewed next time. Updated with the run's own commits.",
   "spruceUI/spruceOS": {
     "branch": "Development",
-    "commit": "04be7d5c86ffea302f084b83f06eeceb63be188c",
+    "commit": "204ec228407a0a5ac205cf5612118956301b6bb3",
     "latest_release": "v4.6.0"
   },
   "spruceUI/spruceOSNightlies": {
-    "latest_release": "v4.6.1-20261127"
+    "latest_release": "v4.6.1-20261129.7"
   },
   "spruceUI/dArkMoss": {
     "branch": "spruce",
-    "commit": "72ff7f5bfe0ff512f8e46120c7728d59f8364b0c"
+    "commit": "de9a475f1f6a9e72776ae6fb8d442a30cb986dfe"
   },
   "lcdyk0517/arkos.bsp.4.4": {
     "branch": "rg351",
-    "commit": "301cd1b776209991ea8cb9fca5e1de928e694641"
+    "commit": "4a775dd3ba4a21104d9ab9e5df5b107e72cdc683"
   },
   "ROCKNIX/distribution": {
     "branch": "next",
-    "commit": "0f4806b59bfd1d3e6b17e3a632e95ced82a28719"
+    "commit": "e1ccfe503e722df800d8d5cc47280d4f9916739b"
   },
   "OpenHandheldCollective/OpenABL": {
     "latest_release": "v1.2"
