@@ -93,6 +93,15 @@ mkdir -p "$FWD/lib/firmware"
 # --- DNS: NetworkManager owns it --------------------------------------------------
 ln -sf ../run/NetworkManager/resolv.conf "$TARGET_DIR/etc/resolv.conf"
 
+# --- hostname: spruce's ---------------------------------------------------------------
+# spruce names the device when it turns Wi-Fi on (Network Settings > Device name,
+# with hostname(1)). No static /etc/hostname, which NetworkManager would put back
+# and send with DHCP instead: systemd names the system "lightmoss" at boot (its
+# fallback hostname, BR2_TARGET_GENERIC_HOSTNAME), NetworkManager leaves the name
+# alone (hostname-mode=none, conf.d/10-lightmoss.conf) and nss-myhostname resolves
+# whatever the name is now. As dArkMoss does it (spruceUI/dArkMoss 05cfb0c).
+rm -f "$TARGET_DIR/etc/hostname"
+
 # --- the spruce login ---------------------------------------------------------------
 # Every spruce device offers the same SSH login, user "spruce" password
 # "happygaming", root-equivalent, and spruce's Network Settings prints it. A uid 0
