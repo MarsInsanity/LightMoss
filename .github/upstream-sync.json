@@ -2,11 +2,11 @@
   "about": "What LightMoss's daily maintenance run has reviewed: newer commits and releases are reviewed next time. Updated with the run's own commits.",
   "spruceUI/spruceOS": {
     "branch": "Development",
-    "commit": "204ec228407a0a5ac205cf5612118956301b6bb3",
+    "commit": "91235bc8e7efe7a76700b0630cf705a26a5162e3",
     "latest_release": "v4.6.0"
   },
   "spruceUI/spruceOSNightlies": {
-    "latest_release": "v4.6.1-20261129.7"
+    "latest_release": "v4.6.1-20261129.8"
   },
   "spruceUI/dArkMoss": {
     "branch": "spruce",
