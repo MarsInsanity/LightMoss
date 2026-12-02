@@ -2,7 +2,7 @@
   "about": "What LightMoss's daily maintenance run has reviewed: newer commits and releases are reviewed next time. Updated with the run's own commits.",
   "spruceUI/spruceOS": {
     "branch": "Development",
-    "commit": "722e9cc6bd14a6977253acf98162e42eed0ceef7",
+    "commit": "f4761426f8cdf13fee9182120ab9dffa8779d129",
     "latest_release": "v4.6.0"
   },
   "spruceUI/spruceOSNightlies": {
@@ -18,7 +18,7 @@
   },
   "ROCKNIX/distribution": {
     "branch": "next",
-    "commit": "1f458414f03e0ae6ce946c742f1580d1421c93b8"
+    "commit": "9410a1363e607a221c5db81fda6b6a220f50e193"
   },
   "OpenHandheldCollective/OpenABL": {
     "latest_release": "v1.2"
