@@ -22,7 +22,7 @@
   },
   "ROCKNIX/distribution": {
     "branch": "next",
-    "commit": "776f3ed62069c6aaf94266bbfa63b7208c0d8ab4"
+    "commit": "2801a6f33df00785084b4e3c4cfaeca32df9b72a"
   },
   "OpenHandheldCollective/OpenABL": {
     "latest_release": "v1.3"
