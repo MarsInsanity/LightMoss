@@ -2,11 +2,11 @@
   "about": "What LightMoss's daily maintenance run has reviewed: newer commits and releases are reviewed next time. Updated with the run's own commits.",
   "spruceUI/spruceOS": {
     "branch": "Development",
-    "commit": "dbfbbd5bb0cd584d736dae47bc5c6e92325986b5",
+    "commit": "28499f758208af1c840d8da846a13f9e5d3523fb",
     "latest_release": "v4.7.0"
   },
   "spruceUI/spruceOSNightlies": {
-    "latest_release": "v4.7.1-20261219"
+    "latest_release": "v4.7.1-20261222"
   },
   "spruceUI/dArkMoss": {
     "branch": "spruce",
@@ -18,11 +18,11 @@
   },
   "jokubasver/rockchip-kernel": {
     "branch": "arkos4clone-5.10",
-    "commit": "037a90bc8687840abb204d0f4f21825cfb994b4a"
+    "commit": "8f65d7d4fd4923a1e9f67b35f8464f5bc09acf76"
   },
   "ROCKNIX/distribution": {
     "branch": "next",
-    "commit": "d368d504a6cad2251ff897c8b5a8153d5423607f"
+    "commit": "64d610d243108f0ae33ca5aba37b8f912ace2c83"
   },
   "OpenHandheldCollective/OpenABL": {
     "latest_release": "v1.3"
